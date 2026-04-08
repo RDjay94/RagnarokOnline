@@ -1,0 +1,15 @@
+# Label Enforcer Agent - Ensures all PRs have at least one label before merging
+name: "Enforce PR Labels"
+
+on:
+  pull_request:
+    types: [opened, labeled, unlabeled, synchronize]
+
+jobs:
+  enforce-label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: yogevbd/enforce-label-action@2.2.2
+        with:
+          REQUIRED_LABELS_ANY: "bug,enhancement,feature,fix,documentation,chore,dependencies,refactor"
+          REQUIRED_LABELS_ANY_DESCRIPTION: "Select at least one label: bug, enhancement, feature, fix, documentation, chore, dependencies, or refactor"

@@ -1,0 +1,28 @@
+# Greetings Agent - Welcomes first-time contributors
+name: "Welcome New Contributors"
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greeting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: >
+            Welcome to RagnarokOnline! Thanks for opening your first issue.
+            We appreciate your contribution and will review it as soon as possible.
+            Please make sure you've provided enough detail so we can help you effectively.
+          pr-message: >
+            Welcome to RagnarokOnline! Thanks for opening your first pull request.
+            A maintainer will review your changes shortly. Please make sure your PR
+            follows the project guidelines and includes a clear description of the changes.

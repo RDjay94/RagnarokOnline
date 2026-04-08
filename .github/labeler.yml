@@ -1,0 +1,40 @@
+# Label configuration for the Auto-Labeler agent
+# Maps file path patterns to labels
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.md"
+          - "docs/**"
+
+github-config:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+
+source:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/**"
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
+          - "**/*.test.*"
+          - "**/*.spec.*"
+
+config:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.json"
+          - "*.yml"
+          - "*.yaml"
+          - "*.toml"
+          - "*.ini"
+          - "*.cfg"
